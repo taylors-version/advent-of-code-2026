@@ -1,5 +1,6 @@
 # advent-of-code-2026
-[![Opencast AoC 2026](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fandrew-ocs%2Faoc_badge%2Fmain%2Fbadge%2Faoc.json&cacheSeconds=30)](https://adventofcode.com/2026)
+My solutions for [Advent of Code 2026](https://adventofcode.com/2026)
+Explanations of how to run each solution will be added below.
 ## DAY 1 - Zsh
 ### How to run
 Create a file named input.txt containing your puzzle input
