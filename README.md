@@ -8,3 +8,8 @@ From the day01 directory run `./day01.sh`
 ### How to test
 Create a file with test data in.
 From the day01 directory run `./day01.sh <your_test_file>`
+## DAY 2 - Vyxal
+### How to run
+Head on over to [Vyxal online](https://vyxal.github.io/latest.html) copy the contents from the relevant part into the middle section on the right hand side (the part with the "bytes" header). Add an input group and enter your input in there. Then click run
+### How to test
+The same as above, but enter the test data and compare the expected result manually
