@@ -14,3 +14,9 @@ Head on over to [Vyxal online](https://vyxal.github.io/latest.html) copy the con
 (The solution for part 2 assumes there is exactly 1 non 'r' letter missing in your input)
 ### How to test
 The same as above, but enter the test data and compare the expected result manually
+## DAY 3 - Microsoft Excel
+### How to run
+Copy and paste your input into the A column of the Input Worksheet (there should max 141 rows otherwise it might not work)
+Read the answer in the Puzzle 1 Worksheet
+### How to test
+Place the test input into the A column of the Input Worksheet and compare the answer to expected
