@@ -1,3 +1,7 @@
 /.idea
 */input.txt
 */test.txt
+/day04/Day04/bin/Debug/net10.0
+/day04/Day04/obj
+/day04/Day04.Tests/bin/Debug/net10.0
+/day04/Day04.Tests/obj

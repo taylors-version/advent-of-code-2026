@@ -20,3 +20,8 @@ Copy and paste your input into the A column of the Input Worksheet (there should
 Read the answer in the Puzzle 1 Worksheet
 ### How to test
 Place the test input into the A column of the Input Worksheet and compare the answer to expected
+## DAY 4 - C#
+### How to run
+Add your input to `day04/Day04/resources` as `input.txt` - Run from Visual Studio Code with the C# Dev Kit extension installed. Or run it how you would any other C# project if you know what you're doing
+### How to test
+Run tests from your IDE (There might be other ways - I don't know)
