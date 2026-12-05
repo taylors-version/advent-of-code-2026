@@ -14,10 +14,12 @@ Head on over to [Vyxal online](https://vyxal.github.io/latest.html) copy the con
 (The solution for part 2 assumes there is exactly 1 non 'r' letter missing in your input)
 ### How to test
 The same as above, but enter the test data and compare the expected result manually
-## DAY 3 - Microsoft Excel ⭐
+## DAY 3 - Microsoft Excel ⭐⭐
 ### How to run
-Copy and paste your input into the A column of the Input Worksheet (there should max 141 rows otherwise it might not work)
-Read the answer in the Puzzle 1 Worksheet
+For Part 1, use Day03.xlsx. Copy and paste your input into the A column of the Input Worksheet (there should max 141 rows otherwise it might not work)
+Read the answer in the Puzzle 1 Worksheet. 
+
+For Part 2 - Don't! I had to export sheets to CSV and import them statically due to the vast number of `INDIRECT` functions I used (each one recalculates on _any_ cell update). Files have been uploaded to git for interest, but the spreadsheet won't update for other inputs.
 ### How to test
 Place the test input into the A column of the Input Worksheet and compare the answer to expected
 ## DAY 4 - C# ⭐⭐
