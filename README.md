@@ -25,7 +25,7 @@ Place the test input into the A column of the Input Worksheet and compare the an
 Add your input to `day04/Day04/resources` as `input.txt` - Run from Visual Studio Code with the C# Dev Kit extension installed. Or run it how you would any other C# project if you know what you're doing
 ### How to test
 Run tests from your IDE (There might be other ways - I don't know)
-## DAY 5 - Rust ⭐
+## DAY 5 - Rust ⭐⭐
 ### How to run
 Place your input into resourcs/input.txt and run `cargo run`
 ### How to test

@@ -3,31 +3,28 @@ use std::fs;
 use regex::Regex;
 use itertools::{repeat_n, Itertools};
 
+
 fn main() {
     let contents = fs::read_to_string("resources/input.txt")
         .expect("Unable to read file");
-    let part1 = part_1(contents);
+    let part1 = part_1(contents.clone());
+    let part2 = part_2(contents);
     println!("part 1: {part1}");
+    println!("part 2: {part2}");
 }
 
 pub fn part_1(input: String) -> i32{
     let mut uniques = HashSet::new();
     uniques.insert(0); //0 button presses
 
-    Regex::new(r"[\[\]\s]*").unwrap().split(&*input);
-    let buttons: Vec<String> = Regex::new(r"[\[\]\s]+")
-        .unwrap()
-        .split(&*input)
-        .map(|x| x.to_string()).filter(|s| !s.is_empty())
-        .collect();
-
+    let buttons = parse_buttons(input);
 
     let combos: Vec<Vec<String>> = (1..=3)
         .flat_map(|k| repeat_n(buttons.iter().cloned(), k).multi_cartesian_product())
         .collect();
 
     for combo in combos{
-        uniques.insert(run_sequence(combo));
+        uniques.insert(run_sequence(combo, 0));
     }
 
     let mut result = 0;
@@ -38,8 +35,37 @@ pub fn part_1(input: String) -> i32{
     return result;
 }
 
-fn run_sequence(sequence: Vec<String>) -> i32{
+pub fn part_2(input: String) -> i32 {
+    let mut uniques = HashSet::new();
+    uniques.insert(0); //0 button presses
+
+    let mut stack: Vec<i32> = Vec::new();
+    stack.push(0);
+
+    let buttons = parse_buttons(input);
+
+    while let Some(next) = stack.pop(){
+        for button in buttons.iter(){
+            let result =run_sequence(vec![(*button.clone()).parse().unwrap()], next);
+            if result < 10000{
+                if !uniques.contains(&result){
+                    uniques.insert(result);
+                    stack.push(result);
+                }
+            }
+        }
+    }
+
     let mut result = 0;
+
+    for val in uniques{
+        result+=val;
+    }
+    return result;
+}
+
+fn run_sequence(sequence: Vec<String>, initial: i32) -> i32{
+    let mut result = initial;
 
     for button in sequence{
         if button.len() == 1{
@@ -63,6 +89,16 @@ fn run_sequence(sequence: Vec<String>) -> i32{
     }
 
     return result;
+}
+
+
+fn parse_buttons(input: String) -> Vec<String>{
+    let buttons: Vec<String> = Regex::new(r"[\[\]\s]+")
+        .unwrap()
+        .split(&*input)
+        .map(|x| x.to_string()).filter(|s| !s.is_empty())
+        .collect();
+    return buttons;
 }
 
 fn append(value: i32, adding: i32) -> i32{
@@ -113,6 +149,13 @@ mod tests {
     }
 
     #[test]
+    fn test_part_2() {
+        let input: String = String::from("[9] [*9] [/2] [1->9] [oct] [bksp]");
+        let result = part_2(input);
+        assert_eq!(result, 35332647);
+    }
+
+    #[test]
     fn test_append(){
         let result = append(0, 7);
         assert_eq!(result, 7);
@@ -155,7 +198,7 @@ mod tests {
     #[test]
     fn test_run_sequence() {
         let sequence = vec![String::from("9"), String::from("*9")];
-        let result = run_sequence(sequence);
+        let result = run_sequence(sequence,0);
         assert_eq!(result, 81);
     }
 }
