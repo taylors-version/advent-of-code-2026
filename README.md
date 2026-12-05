@@ -1,27 +1,32 @@
 # advent-of-code-2026
 My solutions for [Advent of Code 2026](https://adventofcode.com/2026)
-Explanations of how to run each solution will be added below.
-## DAY 1 - Zsh
+Explanations of how to run each solution will be added below. Unless otherwise specified, commands should be run from the day's directory.
+## DAY 1 - Zsh ⭐⭐
 ### How to run
 Create a file named input.txt containing your puzzle input
-From the day01 directory run `./day01.sh`
+Run `./day01.sh`
 ### How to test
 Create a file with test data in.
-From the day01 directory run `./day01.sh <your_test_file>`
-## DAY 2 - Vyxal
+Run `./day01.sh <your_test_file>`
+## DAY 2 - Vyxal ⭐⭐
 ### How to run
 Head on over to [Vyxal online](https://vyxal.github.io/latest.html) copy the contents from the relevant part into the middle section on the right hand side (the part with the "bytes" header). Add an input group and enter your input in there. Then click run  
 (The solution for part 2 assumes there is exactly 1 non 'r' letter missing in your input)
 ### How to test
 The same as above, but enter the test data and compare the expected result manually
-## DAY 3 - Microsoft Excel
+## DAY 3 - Microsoft Excel ⭐
 ### How to run
 Copy and paste your input into the A column of the Input Worksheet (there should max 141 rows otherwise it might not work)
 Read the answer in the Puzzle 1 Worksheet
 ### How to test
 Place the test input into the A column of the Input Worksheet and compare the answer to expected
-## DAY 4 - C#
+## DAY 4 - C# ⭐⭐
 ### How to run
 Add your input to `day04/Day04/resources` as `input.txt` - Run from Visual Studio Code with the C# Dev Kit extension installed. Or run it how you would any other C# project if you know what you're doing
 ### How to test
 Run tests from your IDE (There might be other ways - I don't know)
+## DAY 5 - Rust ⭐
+### How to run
+Place your input into resourcs/input.txt and run `cargo run`
+### How to test
+Run `cargo test`
