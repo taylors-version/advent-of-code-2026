@@ -32,3 +32,8 @@ Run tests from your IDE (There might be other ways - I don't know)
 Place your input into resourcs/input.txt and run `cargo run`
 ### How to test
 Run `cargo test`
+## DAY 5 - Go ⭐⭐
+### How to run
+Place your input into input.txt and run `go run .`
+### How to test
+Run `go test`

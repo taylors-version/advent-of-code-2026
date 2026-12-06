@@ -1,9 +1,8 @@
 package main
 
 import (
-    "testing"
+	"testing"
 )
-
 
 func TestHelloName(t *testing.T) {
 	input := `7-8
@@ -13,10 +12,9 @@ func TestHelloName(t *testing.T) {
 9-2,4
 3-1
 8-3`
-    expected := 6
-    actual,_ := part1(input)
-    if expected!=actual {
-        t.Errorf(`part1 fail`);
-    }
+	expected := 6
+	actual, _ := solve(input)
+	if expected != actual {
+		t.Errorf(`part1 fail`)
+	}
 }
-
