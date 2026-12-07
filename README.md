@@ -37,3 +37,8 @@ Run `cargo test`
 Place your input into input.txt and run `go run .`
 ### How to test
 Run `go test`
+## DAY 7 - Nim ⭐⭐
+### How to run
+Place your input into input.txt and run `nim compile --verbosity:0 --hints:off --run day07.nim`
+### How to test
+Run `testament run tests/category/day07test.nim`
