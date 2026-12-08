@@ -7,3 +7,8 @@
 /day04/Day04.Tests/obj
 /day05/.idea
 /day05/target
+/day08/.idea
+/day08/.gitignore
+/day08/gradlew
+/day08/gradle/wrapper
+/day08/gradlew.bat
