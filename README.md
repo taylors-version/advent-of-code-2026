@@ -42,7 +42,8 @@ Run `go test`
 Place your input into input.txt and run `nim compile --verbosity:0 --hints:off --run day07.nim`
 ### How to test
 Run `testament run tests/category/day07test.nim`
-## DAY 8 - Kotlin ⭐
+## DAY 8 - Kotlin ⭐⭐
 ### How to run
+Add your input into src/main/resources/input.txt and run `gradle run`
 ### How to test
 Run `gradle test`

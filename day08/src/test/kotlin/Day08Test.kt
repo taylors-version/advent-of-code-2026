@@ -14,4 +14,14 @@ class Day08Test {
         val result = day08.part1(input)
         assertEquals("dceacbed", result)
     }
+
+    @Test
+    fun testPart2() {
+        val input = listOf<String>("Seed: abcde",
+            "Password start: 60",
+            "Password length: 8")
+
+        val result = day08.part2(input)
+        assertEquals("edebcaac", result)
+    }
 }

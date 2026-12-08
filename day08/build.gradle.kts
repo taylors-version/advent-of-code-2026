@@ -19,3 +19,11 @@ tasks.test {
 kotlin {
     jvmToolchain(21)
 }
+apply {
+    plugin("kotlin")
+    plugin("application")
+}
+
+configure<JavaApplication> {
+    mainClass = "org.healy.Main"
+}
