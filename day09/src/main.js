@@ -6,6 +6,5 @@ fs.readFile('resources/input.txt', 'utf8', (err, data) => {
         console.error(err);
         return;
     }
-    console.log(part1(data)) //5886803840 too low
-                             //7267477099 too low
+    console.log(part1(data))
 });
