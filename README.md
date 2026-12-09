@@ -47,3 +47,8 @@ Run `testament run tests/category/day07test.nim`
 Add your input into src/main/resources/input.txt and run `gradle run`
 ### How to test
 Run `gradle test`
+## DAY 9 - Javascript ⭐
+### How to run
+Add your input into resources/input.txt and run `npm run start`
+### How to test
+Still working this bit out
