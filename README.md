@@ -52,3 +52,8 @@ Run `gradle test`
 Add your input into resources/input.txt and run `npm run start`
 ### How to test
 Still working this bit out
+## DAY 10 - Scala ⭐
+### How to run
+Add your input into src/main/resources/input.txt and run `sbt run`
+### How to test
+run `sbt test`
