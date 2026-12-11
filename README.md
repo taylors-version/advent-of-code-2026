@@ -57,3 +57,8 @@ Still working this bit out
 Add your input into src/main/resources/input.txt and run `sbt run`
 ### How to test
 run `sbt test`
+## DAY 11 - Python ⭐
+### How to run
+Add your input into input.txt and run `python day11.py`
+### How to test
+run `python day11-test.py`
