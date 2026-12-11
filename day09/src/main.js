@@ -1,4 +1,4 @@
-import {part1} from "./day09.js"
+import {part1, part2} from "./day09.js"
 import fs from 'fs';
 
 fs.readFile('resources/input.txt', 'utf8', (err, data) => {
@@ -7,4 +7,5 @@ fs.readFile('resources/input.txt', 'utf8', (err, data) => {
         return;
     }
     console.log(part1(data))
+    console.log(part2(data))
 });

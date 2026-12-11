@@ -49,7 +49,7 @@ function blocked_left(x,y,grid, blockers){
 function blocked_right(x,y,grid,blockers){
     const b = blockers.get(JSON.stringify([x,y]))
     const blocks = b === undefined ? [] : JSON.stringify(b)
-    return (x===grid[0].length-1 || block_right.includes(grid[y][x+1]) || blocks.includes([x+1][y]))
+    return (x===grid[0].length-1 || block_right.includes(grid[y][x+1]) || blocks.includes([x+1,y]))
 }
 
 function can_be_worked_out(x,y,grid, blockers){
@@ -100,28 +100,28 @@ function find_lines(grid){
                 let b = []
                 switch (trace){
                     case '|':
-                        a = find_line_end(x, y-1, grid, new ObjectSet([[x,y]]))
-                        b = find_line_end(x, y+1, grid, new ObjectSet([[x,y]]))
+                        a = find_line_end(x, y-1, grid, x,y,x,y,new ObjectSet([[x,y]]))
+                        b = find_line_end(x, y+1, grid, x,y,x,y,new ObjectSet([[x,y]]))
                         break
                     case '-':
-                        a = find_line_end(x-1, y, grid, new ObjectSet([[x,y]]))
-                        b = find_line_end(x+1, y, grid, new ObjectSet([[x,y]]))
+                        a = find_line_end(x-1, y, grid, x,y,x,y,new ObjectSet([[x,y]]))
+                        b = find_line_end(x+1, y, grid, x,y,x,y,new ObjectSet([[x,y]]))
                         break
                     case 'F':
-                        a = find_line_end(x, y+1, grid, new ObjectSet([[x,y]]))
-                        b = find_line_end(x+1, y, grid, new ObjectSet([[x,y]]))
+                        a = find_line_end(x, y+1, grid, x,y,x,y,new ObjectSet([[x,y]]))
+                        b = find_line_end(x+1, y, grid, x,y,x,y,new ObjectSet([[x,y]]))
                         break
                     case '7':
-                        a = find_line_end(x, y+1, grid, new ObjectSet([[x,y]]))
-                        b = find_line_end(x-1, y, grid, new ObjectSet([[x,y]]))
+                        a = find_line_end(x, y+1, grid, x,y,x,y,new ObjectSet([[x,y]]))
+                        b = find_line_end(x-1, y, grid, x,y,x,y,new ObjectSet([[x,y]]))
                         break
                     case 'L':
-                        a = find_line_end(x+1, y, grid, new ObjectSet([[x,y]]))
-                        b = find_line_end(x, y-1, grid, new ObjectSet([[x,y]]))
+                        a = find_line_end(x+1, y, grid, x,y,x,y,new ObjectSet([[x,y]]))
+                        b = find_line_end(x, y-1, grid, x,y,x,y, new ObjectSet([[x,y]]))
                         break
                     case 'J':
-                        a = find_line_end(x-1, y, grid, new ObjectSet([[x,y]]))
-                        b = find_line_end(x, y-1, grid, new ObjectSet([[x,y]]))
+                        a = find_line_end(x-1, y, grid, x,y,x,y,new ObjectSet([[x,y]]))
+                        b = find_line_end(x, y-1, grid, x,y,x,y,new ObjectSet([[x,y]]))
                         break
                 }
 
@@ -138,54 +138,60 @@ function find_lines(grid){
     return lines
 }
 
-function find_line_end(x, y, grid, visited){
+function find_line_end(x, y, grid, past_x, past_y, orig_x, orig_y, visited){
     let place = grid[y][x]
-    //print_grid(grid)
-    console.log("x: "+x+", y: "+y+", place: "+place+", visited size: " + visited.size)
-    // if(x===77 && y===0 && place==='F'){
-    //     print_grid(grid)
-    //     let ben = "hi"
-    // }
-    visited.add([x,y])
-    if(place === '.' || visited.size > 1000000){
-        return [[x,y],visited]
+
+    while(place !== '.'){
+        let new_pos = next_pos(x,y,past_x, past_y, grid)
+        visited.add(new_pos)
+        place = grid[new_pos[1]][new_pos[0]]
+        past_x = x
+        past_y = y
+        x = new_pos[0]
+        y = new_pos[1]
     }
+
+    return[[x,y],visited]
+}
+
+function next_pos(x,y,past_x, past_y, grid){
+    const place = grid[y][x]
     switch (place){
         case '|':
-            if(visited.has([x,y-1])){
-                return find_line_end(x, y+1, grid, visited)
+            if(y-1 === past_y){
+                return [x,y+1]
             }else{
-                return find_line_end(x, y-1, grid, visited)
+                return [x,y-1]
             }
         case '-':
-            if(visited.has([x-1,y])){
-                return find_line_end(x+1, y, grid, visited)
+            if(x-1 === past_x){
+                return [x+1, y]
             }else{
-                return find_line_end(x-1, y, grid, visited)
-            }
+                return [x-1, y]
+        }
         case 'F':
-            if(visited.has([x,y+1])){
-                return find_line_end(x+1, y, grid, visited)
+            if(y+1 === past_y){
+                return [x+1, y]
             }else{
-                return find_line_end(x, y+1, grid, visited)
+                return [x, y+1]
             }
         case '7':
-            if(visited.has([x,y+1])){
-                return find_line_end(x-1, y, grid, visited)
+            if(y+1 === past_y){
+                return [x-1, y]
             }else{
-                return find_line_end(x, y+1, grid, visited)
+                return [x, y+1]
             }
         case 'L':
-            if(visited.has([x,y-1])){
-                return find_line_end(x+1, y, grid, visited)
+            if(y-1 === past_y){
+                return [x+1, y]
             }else{
-                return find_line_end(x, y-1, grid, visited)
+                return [x, y-1]
             }
         case 'J':
-            if(visited.has([x,y-1])){
-                return find_line_end(x-1, y, grid, visited)
+            if(y-1 === past_y){
+                return [x-1, y]
             }else{
-                return find_line_end(x, y-1, grid, visited)
+                return [x, y-1]
             }
     }
 }
@@ -195,9 +201,6 @@ function simple_resolve(grid, blockers){
 
     for (let y = 0; y < grid.length; y++) {
         for (let x = 0; x < grid[y].length; x++) {
-            if(x===0 && y===9){
-                const ben = "hi"
-            }
             if(grid[y][x]==='.' && can_be_worked_out(x, y, grid, blockers)){
                 queue.enqueue([x,y])
             }
@@ -326,16 +329,13 @@ export function part2(input) {
     }
     grid = simple_resolve(grid, blockers)
 
-
     for (let y = 0; y < grid.length; y++){
         let line = ""
         for(let x = 0; x < grid[y].length; x++){
             line += grid[y][x]
         }
     }
-    print_grid(grid)
     let carry_on = true
-    let count = 0
     while(carry_on){
         let lines = [...find_lines(grid)]
         let pairs = get_touching_pairs(lines)
@@ -364,10 +364,8 @@ export function part2(input) {
         }
         grid = simple_resolve(grid, blockers)
         carry_on = !is_grid_resolved(grid)
-        count++
-        console.log("count: " + count)
+
     }
 
-    print_grid(grid)
     return get_grid_score(grid)
 }
