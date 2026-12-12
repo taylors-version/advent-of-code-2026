@@ -13,14 +13,17 @@ object Day10:
     def neighbours: Seq[Point] = {
       Seq(Point(x-1, y), Point(x+1, y), Point(x,y-1), Point(x,y+1))
     }
+    def +(other: Point): Point = {
+      Point(x+other.x, y+other.y)
+    }
 
   case class Robot(position: Point, path: Set[Point]):
     override def equals(other: Any): Boolean = other match {
       case robot: Robot =>
-        this.position == robot.position && (this.path == robot.path)
+        this.position == robot.position// && (this.path == robot.path)
       case _ => false
     }
-    override def hashCode(): Int = (path.hashCode + position.hashCode).hashCode()
+    override def hashCode(): Int = position.hashCode//(path.hashCode + position.hashCode).hashCode()
 
   case class Maze(robots: List[Robot], shelters: Seq[Point], walls: Seq[Point], moves: Int = 0):
     override def equals(other: Any): Boolean = other match {
@@ -41,8 +44,17 @@ object Day10:
           Maze(Robot(n, robot.path+n)+:newBots, shelters, walls, moves+1)
         })
     }
+    def nextSimultaneous: Seq[Maze] = {
+      val options = Seq[Point](Point(-1, 0), Point(1, 0), Point(0,-1), Point(0,1))
+      options.map(o => {
+        val newBots = robots.map(r => {
+          if(walls.contains(r.position+o)) then r else Robot(r.position+o, r.path+(r.position+o))
+        })
+        Maze(newBots, shelters, walls, moves+1)
+      }).filterNot(n => n.robots == robots)
+    }
 
-  private object MazeOrdering extends Ordering[Maze] {
+  private object MazeOrderingByRobot extends Ordering[Maze] {
     def compare(a: Maze, b: Maze): Int = {
       boundary:
         a.robots.zipWithIndex.foreach((r,i) => {
@@ -53,11 +65,25 @@ object Day10:
       0
     }
   }
+  private object MazeOrderingByMovesAndManhattan extends Ordering[Maze] {
+    def compare(a: Maze, b: Maze): Int = {
+      val bMax = b.robots.sorted(RobotOrdering).zip(b.shelters.sorted(PointOrdering)).map((r,s) => {
+        manhattan(r.position, s)
+      }).max
+      val aMax = a.robots.sorted(RobotOrdering).zip(a.shelters.sorted(PointOrdering)).map((r,s) => {
+        manhattan(r.position, s)
+      }).max
+      bMax+b.moves compare aMax + a.moves
+    }
+  }
   private object PointOrdering extends Ordering[Point] {
     def compare(a: Point, b: Point): Int = if (a.x==b.x) a.y compare b.y else a.x compare b.x
   }
   private object RobotOrdering extends Ordering[Robot] {
     def compare(a: Robot, b: Robot): Int = PointOrdering.compare(a.position, b.position)
+  }
+  private def manhattan(a: Point, b: Point): Int = {
+    Math.abs(a.x-b.x) + Math.abs(a.y-b.y)
   }
 
   private def createMaze(maze: Seq[String]): Maze = {
@@ -80,7 +106,7 @@ object Day10:
   }
 
   private def dijkstra(startMaze: Maze): Maze = {
-    val unvisited = mutable.PriorityQueue[Maze]()(MazeOrdering)
+    val unvisited = mutable.PriorityQueue[Maze]()(MazeOrderingByRobot)
     val visited = mutable.HashSet[Maze]()
     unvisited.enqueue(startMaze)
 
@@ -102,14 +128,53 @@ object Day10:
     startMaze.copy(moves = Int.MaxValue)
   }
 
+  private def dijkstraSimultaneous(startMaze: Maze): Maze = {
+    val unvisited = mutable.PriorityQueue[Maze]()(MazeOrderingByMovesAndManhattan)
+    val visited = mutable.HashSet[Maze]()
+    unvisited.enqueue(startMaze)
+    var i = 0
+    while (unvisited.nonEmpty) {
+      i = i+1
+      val current = unvisited.dequeue()
+      visited.add(current)
+      if (current.isGoal) {
+        return current
+      } else {
+        val next = current.nextSimultaneous
+        next.foreach { n =>
+          if !visited.contains(n) then {
+            //visited.add(n)
+            unvisited.enqueue(n)
+          }
+        }
+      }
+    }
+    startMaze.copy(moves = Int.MaxValue)
+  }
+
+  private def printRobots(maze: Maze): Unit ={
+    maze.robots.foreach(r => {
+      print(r.position)
+      print(",")
+    })
+    println("")
+  }
+
   def part1(input: String): Long = {
     val mazes = input.split("\\n\\n").toSeq.map(m => createMaze(m.linesIterator.toSeq))
     mazes.foldLeft(1L)((a,b) => a * dijkstra(b).moves)
   }
 
+  def part2(input: String): Long = {
+    val mazes = input.split("\\n\\n").toSeq.map(m => createMaze(m.linesIterator.toSeq))
+    mazes.foldLeft(1L)((a, b) => a * dijkstraSimultaneous(b).moves)
+  }
+
   def main(args: Array[String]): Unit = {
     val input = io.Source.fromResource("input.txt").mkString
-    println(part1(input))
+
+    println("part1: " + part1(input))
+    println("part2: " + part2(input))
   }
 
 
