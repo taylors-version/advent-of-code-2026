@@ -58,7 +58,7 @@ Add your input into src/main/resources/input.txt and run `sbt run`
 Part 2 takes a long time (about 15 minutes I think), but will eventually complete
 ### How to test
 run `sbt test`
-## DAY 11 - Python ⭐
+## DAY 11 - Python ⭐⭐
 ### How to run
 Add your input into input.txt and run `python day11.py`
 ### How to test
